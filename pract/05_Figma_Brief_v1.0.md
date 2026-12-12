@@ -1,8 +1,10 @@
-# Mini Issue Tracker — approved low-fidelity design brief v1.0
+# Mini Issue Tracker — approved low-fidelity design brief v1.0 (revision 1.2)
+
+Status: APPROVED after control B (reviewer: Vsevolod Nevmovenko, 12.12.2026). Design basis: S1 (SD_Spec.docx) and APPROVED decisions D-01–D-08. This file is self-contained.
 
 ## Purpose and scope
 
-Internal desktop web issue tracker for one small team. Include US-01–US-08 only: create, view, assign, prioritize, track status, comment and view important non-closed issues. Release scope comes from S1 §8, not Candidate MVP. Deferred: US-09. Future: SR-10 and SR-11. The source has no US-10 or US-11. Use three fictional users: Member A, Member B, Lead. Member A and Member B are Team Members; Lead is Team Lead. Assignee is an issue-specific relationship, not a separate system role.
+Internal desktop web issue tracker for one small team. Include US-01–US-08 only: create, view, assign, prioritize, track status, comment and view important non-closed issues. Release scope comes from S1 §8, not Candidate MVP. Deferred: US-09. Future: SR-10 and SR-11. The source has no US-10 or US-11. Use three fictional users: Member A, Member B, Lead. Member A and Member B are Team Members; Lead is Team Lead. Assignee is an issue-specific relationship, not a separate system role. Any authenticated user (Member or Lead) can create issues [BR-02; US-01].
 
 ## Design and output constraints
 
@@ -14,7 +16,7 @@ Prototype navigation is annotated only; do not wire interactions or implement an
 
 ## S-01 — Authentication boundary [BR-01; D-02]
 
-A neutral boundary block with the application name and the exact label “Authentication entry — mechanism TBD”. No login method, password fields, SSO buttons or social-login controls. This is not working authentication. The demo starts from S-02 as an already authenticated user.
+A neutral boundary block with the application name and the exact label “Authentication entry — mechanism TBD”. No login method, password fields, SSO buttons or social-login controls, and no buttons or other controls at all. This is not working authentication. The demo starts from S-02 as an already authenticated user.
 
 ## S-02 — Issues List [US-02; US-05; US-08; D-01]
 
@@ -46,7 +48,7 @@ Important content: ISS-001, ISS-002, ISS-003, ISS-007.
 
 ## M-01 — Create Issue overlay [US-01; D-01, D-04]
 
-Inputs: Title C-05, required; Description C-06, required multiline. Actions: Create C-07 primary and Cancel C-08 secondary. Only these two issue fields are editable here.
+Inputs: Title C-05, required; Description C-06, required multiline. Actions: Create C-07 primary and Cancel C-08 secondary. Only these two issue fields are editable here. Available to both Member and Lead [BR-02].
 
 After success: generated ID, Open status, absent priority shown as Not Set, Unassigned assignee, current authenticated author, generated creation time. Do not expose these defaults as inputs in M-01.
 
@@ -58,9 +60,9 @@ Do not include inputs for status, priority, author, ID, assignee, attachments.
 
 Show ID, Title, Description, Status, Priority, Assignee, Author, Created at. Unassigned/Not Set are empty-value display states, not extra metadata. Provide Return to Issues List C-17.
 
-Keep Assignee, Priority and Status controls together without a decorative “Control Actions Area” heading. Canonical example: Lead viewing ISS-003 assigned to Member A; assignment C-09/C-10 and priority C-11/C-12 enabled, status C-13/C-14 disabled.
+Keep Assignee, Priority and Status controls together without a decorative “Control Actions Area” heading. Do not duplicate editable and read-only versions of the same value unnecessarily. Canonical example: Lead viewing ISS-003 assigned to Member A; assignment C-09/C-10 and priority C-11/C-12 enabled, status C-13/C-14 disabled.
 
-Only Lead can assign/reassign one team member and set/change priority [US-03; AC-04.2; D-04]. Member controls are disabled [D-05]. Selection is applied with an Apply action adjacent to that control [D-06]; the visible result remains on S-03.
+Only Lead can assign/reassign one team member [S1 Open Questions; US-03; D-04] and set/change priority [AC-04.2; BR-06]. Assignee options: Member A, Member B, Lead. Member controls are disabled [D-05]. Selection is applied with an Apply action adjacent to that control [D-06]; the visible result remains on S-03.
 
 Priority display values: Not Set, Low, Normal, High, Critical. Selectable levels: Low, Normal, High, Critical only. Not Set represents absence, not a selectable level or a reset action [BR-04/05; D-03].
 
@@ -72,7 +74,7 @@ Only the current assignee can change status, including when the assignee is Lead
 
 In Closed there is no next status action. Show current status but do not offer it as a new transition. Resolved is resolved but not closed [BR-09.1]. Do not infer that Closed disables unrelated features (comments and priority rules do not change in Closed).
 
-Comments: C-15 Comment input (textarea), C-16 Add Comment action. Saved entries show text, author and creation date/time. Empty submission shows validation and creates nothing [AC-06.1]. Save failure shows an error and no saved comment [AC-06.5]. Include ready, validation, saved and failure examples.
+Comments: C-15 Comment input (textarea), C-16 Add Comment action. Saved entries show text, author and creation date/time. Empty submission shows validation and creates nothing [AC-06.1]. Save failure shows an error and no saved comment [AC-06.5]. Include ready, validation, saved and failure examples. Comment validation and save-failure texts are working UX copy, not source requirements.
 
 ## REF-01 — state reference outside product frames
 
@@ -94,7 +96,8 @@ No title/description editing after creation, deletion, attachments, AI features,
 
 The design is complete when:
 - 4 canonical product screens + REF-01 are present (S-01, S-02-A, S-02-B, S-02-C, M-01, S-03, REF-01).
-- All 33 AC trace to a concrete screen/state/control (see Traceability).
+- S-01 contains no buttons or controls.
+- Every screen, state, control, permission rule, transition, sample row and error/empty example listed in this brief is visibly represented. (Developer traceability of all 33 acceptance criteria is maintained outside Figma; it is not needed for this generation.)
 - Create inputs are exactly Title + Description; validation examples exist.
 - New issue defaults: Open, Not Set, Unassigned, current author, creation time.
 - All 4 allowed status transitions are shown; no other transitions exist; Closed has no outgoing.
