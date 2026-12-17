@@ -1,0 +1,23 @@
+== r0
+M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}
+M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'medium', 'assignee_id': 1}
+M3 Save button: POST 201 | GET {'title': 'Save button'}
+M3 O'Brien: POST 201 | GET {'title': "O'Brien"}
+
+== m1
+M1 RESOLVED -> NEW: 200 | GET {'status': 'NEW'}
+M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'medium', 'assignee_id': 1}
+M3 Save button: POST 201 | GET {'title': 'Save button'}
+M3 O'Brien: POST 201 | GET {'title': "O'Brien"}
+
+== m2
+M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}
+M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'high', 'assignee_id': 1}
+M3 Save button: POST 201 | GET {'title': 'Save button'}
+M3 O'Brien: POST 201 | GET {'title': "O'Brien"}
+
+== m3
+M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}
+M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'medium', 'assignee_id': 1}
+M3 Save button: POST 201 | GET {'title': 'Save button'}
+M3 O'Brien: POST 500 | GET Internal Server Error

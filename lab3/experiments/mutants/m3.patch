@@ -1,0 +1,13 @@
+--- a/app/database.py
++++ b/app/database.py
+@@ -73,8 +73,8 @@
+     conn: sqlite3.Connection, title: str, description: str, priority: str, created_at: str
+ ) -> int:
+     cursor = conn.execute(
+-        "INSERT INTO records (title, description, priority, created_at) VALUES (?, ?, ?, ?)",
+-        (title, description, priority, created_at),
++        f"INSERT INTO records (title, description, priority, created_at) VALUES ('{title}', ?, ?, ?)",
++        (description, priority, created_at),
+     )
+     return cursor.lastrowid
+ 

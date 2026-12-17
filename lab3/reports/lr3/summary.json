@@ -1,0 +1,68 @@
+{
+  "python": "3.13.0",
+  "r0": {
+    "T0": {
+      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "tests_sha256": "b4e8bee4fd86d726c8755ad13502f59956c13969ee3de9321a3474916017ff05",
+      "passed": 111,
+      "lines": "228/228",
+      "branches": "14/14",
+      "seconds": [
+        1.52,
+        1.55,
+        1.84
+      ]
+    },
+    "T1": {
+      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "tests_sha256": "40dce508522655460e1ca5084ff2f4b690adf942c86abbf3bb47699bd02562ab",
+      "passed": 129,
+      "lines": "228/228",
+      "branches": "14/14",
+      "seconds": [
+        1.77,
+        1.81,
+        1.86
+      ]
+    }
+  },
+  "mutation_score": {
+    "T0": "2/3",
+    "T1": "3/3"
+  },
+  "fixes": {
+    "m1": {
+      "passed": 129,
+      "failed": [],
+      "repeat_same": true,
+      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "equals_r0": true,
+      "control": [
+        "M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}",
+        "M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'medium', 'assignee_id': 1}",
+        "M3 Save button: POST 201 | GET {'title': 'Save button'}",
+        "M3 O'Brien: POST 201 | GET {'title': \"O'Brien\"}"
+      ]
+    },
+    "m3": {
+      "passed": 129,
+      "failed": [],
+      "repeat_same": true,
+      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "equals_r0": true,
+      "control": [
+        "M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}",
+        "M2 до: {'priority': 'medium', 'assignee_id': 1} | PATCH 422 | GET {'priority': 'medium', 'assignee_id': 1}",
+        "M3 Save button: POST 201 | GET {'title': 'Save button'}",
+        "M3 O'Brien: POST 201 | GET {'title': \"O'Brien\"}"
+      ]
+    }
+  },
+  "bandit": {
+    "r0": [],
+    "m3": [
+      "B608 app/database.py:76 Possible SQL injection vector through string-based query construction."
+    ],
+    "m3-fixed": []
+  }
+}

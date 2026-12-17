@@ -1,0 +1,11 @@
+--- a/app/database.py
++++ b/app/database.py
+@@ -20,6 +20,6 @@
+ ) -> int:
+     cursor = conn.execute(
+-        f"INSERT INTO records (title, description, priority, created_at) VALUES ('{title}', ?, ?, ?)",
+-        (description, priority, created_at),
++        "INSERT INTO records (title, description, priority, created_at) VALUES (?, ?, ?, ?)",
++        (title, description, priority, created_at),
+     )
+     return cursor.lastrowid

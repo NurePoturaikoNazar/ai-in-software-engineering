@@ -1,0 +1,7 @@
+mutant,tests,app_sha,tests_sha,detected,passed,failed,failed_tests
+m1,T0,e365729e4610,b4e8bee4fd86,так,110,1,tests/test_changes.py::test_status_forbidden[RESOLVED-NEW]
+m1,T1,e365729e4610,40dce5085226,так,128,1,tests/test_changes.py::test_status_forbidden[RESOLVED-NEW]
+m2,T0,ddc1e8bae4ba,b4e8bee4fd86,так,110,1,tests/test_changes.py::test_patch_is_atomic
+m2,T1,ddc1e8bae4ba,40dce5085226,так,128,1,tests/test_changes.py::test_patch_is_atomic
+m3,T0,ea6e787fc9d6,b4e8bee4fd86,ні,111,0,
+m3,T1,ea6e787fc9d6,40dce5085226,так,125,4,tests/test_lr3_ai.py::test_title_with_apostrophe_is_verbatim; tests/test_lr3_extra.py::test_sql_metacharacters_are_data[O'Brien]; tests/test_lr3_extra.py::test_sql_metacharacters_are_data[x'); DROP TABLE records;--]; tests/test_lr3_extra.py::test_sql_metacharacters_are_data[a' || 'b]

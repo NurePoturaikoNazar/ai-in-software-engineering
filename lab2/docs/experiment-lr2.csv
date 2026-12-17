@@ -1,0 +1,3 @@
+task,performer,mode,skill_active,status,total_time_s,agent_time_s,human_review_time_s,first_run_passed,edits_after_first,agent_test_reruns,ai_requests,reported_cost_usd,tool_model,note
+matches_priority,агент Claude Code,AI + Skill v1,так,виконано,НЕ ВИМІРЯНО,15.1,НЕ ВИМІРЯНО,3/3,0,0,1,0.22,Claude Code 2.1.351 / claude-opus-5-5,"час агента: читання, зміна, тести, Ruff; час складання запиту, перегляду й інтеграції не вимірювався"
+matches_status,НЕ ПРИЗНАЧЕНО,без AI,N/A,НЕ ВИКОНАНО,,,,,,N/A,N/A,N/A,N/A,"має виконати людина за experiments/lr2/README.md; у застосунку тимчасова функція, яку написав AI"

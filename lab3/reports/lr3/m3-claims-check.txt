@@ -1,0 +1,3 @@
+O'Brien: OperationalError near "Brien": syntax error
+довжина назви: 58
+передано priority=low, збережено: {'id': 1, 'title': 'x', 'description': 'опис', 'status': 'NEW', 'priority': 'high', 'assignee_id': None, 'created_at': 't'}

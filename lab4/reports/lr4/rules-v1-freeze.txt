@@ -1,0 +1,5 @@
+# Правила v1 і картки заморожено 2026-12-17 20:20 CET після перевірки лише на D01–D04
+97d342b32e41c8b648681d1a016739e1bf024e366bb88a48d991199c204deff4  app/rules.py
+12e1cf4ec7e9f8cfe269631f1dddd57b821eb3db4a6de2e6b212d855500082ed  data/category_cards.json
+b93d0c5bb35552b3256c252752ff98518cf28b84d3d80143d2a6d903f40f9061  data/triage-dev.jsonl
+3b849813f95e13490402e52fb805ceea983c653262bdd240f90e028942cb2742  data/triage-test.jsonl

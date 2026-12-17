@@ -1,0 +1,15 @@
+86a87,100
+>     assert len(mock.prompts) == 1
+> 
+> 
+> def test_wrong_labels_are_not_corrected(advise):
+>     """AC-08-02: TRI-03, правильні мітки — enclosure/low; хибна порада лишається як є."""
+>     description = (
+>         "Фарба на дверцятах вольєра відрізняється за кольором від решти. "
+>         "Дверцята й замок працюють."
+>     )
+>     wrong = {"category": "health", "priority": "high", "summary": "Тварина в небезпеці."}
+>     result, mock = advise(json.dumps(wrong, ensure_ascii=False), description=description)
+>     assert result["suggestion"] == wrong
+>     assert (result["source"], result["fallback_used"]) == ("mock", False)
+>     assert (result["error_code"], result["needs_review"]) == (None, True)

@@ -1,0 +1,17 @@
+........................................................................ [ 64%]
+.......................................                                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.0-final-0 _______________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/__init__.py       0      0      0      0   100%
+app/database.py      49      0      0      0   100%
+app/main.py          13      0      0      0   100%
+app/routes.py        54      0      0      0   100%
+app/schemas.py       44      0      2      0   100%
+app/services.py      68      0     12      0   100%
+-------------------------------------------------------------
+TOTAL               228      0     14      0   100%
+Coverage JSON written to file ./reports/lr3/coverage-t0.json
+111 passed in 1.91s

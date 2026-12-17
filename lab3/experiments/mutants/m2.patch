@@ -1,0 +1,14 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -65,6 +65,11 @@
+     def edit(self, record_id: int, changes: dict) -> dict:
+         with db.transaction(self.db_path) as conn:
+             record = self._existing(conn, record_id)
++            if "priority" in changes and record["status"] != "RESOLVED":
++                record["priority"] = changes["priority"]
++                db.save_record(conn, record)
++        with db.transaction(self.db_path) as conn:
++            record = self._existing(conn, record_id)
+             assignee_id = changes.get("assignee_id")
+             if assignee_id is not None and not db.user_exists(conn, assignee_id):
+                 raise UnknownUser("assignee_id")

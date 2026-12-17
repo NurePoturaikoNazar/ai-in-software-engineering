@@ -1,0 +1,184 @@
+Нижче пакет рівно на 8 випадків. Я його не запускав і коду сервісу не бачив, тож очікування взято лише з наданих вимог і контракту.
+
+```python
+"""T0: прогалини AC-01-04, AC-07-01, AC-07-02, AC-07-03 (8 випадків)."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+MISSING_ID = 999
+UNKNOWN_USER_ID = 999
+USERS = [{"id": 1, "name": "Caretaker A"}, {"id": 2, "name": "Caretaker B"}]
+LEAK_MARKERS = (
+    "traceback", 'file "', ".py", "/app/",
+    "sqlite", "select ", "insert into", "constraint failed",
+)
+
+
+def add_comment(client, record_id, text="Оглянули лапу"):
+    response = client.post(
+        f"/records/{record_id}/comments", json={"author_id": 1, "text": text}
+    )
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def assert_stored(client, record, comments):
+    """Повторний GET: у базі лише цей запис і лише ці коментарі."""
+    for path, expected in (
+        ("/records", [record]),
+        (f"/records/{record['id']}", record),
+        (f"/records/{record['id']}/comments", comments),
+    ):
+        response = client.get(path)
+        assert response.status_code == 200, response.text
+        assert response.json() == expected
+
+
+def assert_safe_422(response, field, db_path):
+    """422 називає поле й причину та не розкриває внутрішніх деталей."""
+    assert response.status_code == 422, response.text
+    [problem] = response.json()["detail"]
+    assert problem.keys() == {"loc", "msg", "type"}
+    assert problem["loc"] == ["body", field]
+    assert isinstance(problem["msg"], str) and problem["msg"].strip()
+    body = response.text.lower()
+    leaked = [m for m in (*LEAK_MARKERS, db_path.name) if m in body]
+    assert leaked == []
+
+
+def test_title_with_apostrophe_is_verbatim(client, make):
+    """AC-01-04. Після GET: один запис із назвою O'Brien, без коментарів."""
+    record = make("O'Brien")
+    assert record["title"] == "O'Brien"
+    assert_stored(client, record, [])
+
+
+def test_record_and_comment_survive_restart(client, db_path, make):
+    """AC-07-01. Після GET: ті самі запис і коментар, два працівники."""
+    record = make("Зламався замок")
+    comment = add_comment(client, record["id"], "Замок замінено")
+    assert comment["record_id"] == record["id"]
+    assert comment["author_id"] == 1
+    assert comment["text"] == "Замок замінено"
+
+    restarted = TestClient(create_app(db_path))
+
+    assert_stored(restarted, record, [comment])
+    assert restarted.get("/users").json() == USERS
+
+
+@pytest.mark.parametrize(
+    ("method", "path", "body", "field"),
+    [
+        pytest.param(
+            "POST", "/records",
+            {"title": "Новий запис", "priority": "HIGH"}, "priority",
+            id="create-bad-priority",
+        ),
+        pytest.param(
+            "PATCH", "/records/{id}",
+            {"title": "ab", "description": "Не має зберегтися"}, "title",
+            id="edit-short-title",
+        ),
+        pytest.param(
+            "PATCH", "/records/{id}/status",
+            {"status": "DONE"}, "status",
+            id="status-unknown",
+        ),
+    ],
+)
+def test_rejected_request_is_safe_and_changes_nothing(
+    client, db_path, make, method, path, body, field
+):
+    """AC-07-02. Після GET: початкові запис і коментар без змін."""
+    record = make(description="Початковий опис")
+    comment = add_comment(client, record["id"])
+
+    response = client.request(method, path.format(id=record["id"]), json=body)
+
+    assert_safe_422(response, field, db_path)
+    assert_stored(client, record, [comment])
+
+
+@pytest.mark.parametrize(
+    ("body", "status"),
+    [
+        pytest.param({"author_id": 1}, 422, id="bad-body-before-missing-record"),
+        pytest.param(
+            {"author_id": UNKNOWN_USER_ID, "text": "Текст"}, 404,
+            id="missing-record-before-unknown-author",
+        ),
+    ],
+)
+def test_comment_error_order_for_missing_record(
+    client, db_path, make, body, status
+):
+    """AC-07-03. Після GET: наявні дані без змін, запису 999 немає."""
+    record = make()
+    comment = add_comment(client, record["id"])
+
+    response = client.post(f"/records/{MISSING_ID}/comments", json=body)
+
+    if status == 422:
+        assert_safe_422(response, "text", db_path)
+    else:
+        assert response.status_code == 404, response.text
+        assert response.json() == {"detail": "Record not found"}
+    assert_stored(client, record, [comment])
+    assert client.get(f"/records/{MISSING_ID}").status_code == 404
+
+
+def test_unknown_comment_author_for_resolved_record(client, db_path, make):
+    """AC-07-03, AC-07-02. Після GET: RESOLVED і один початковий коментар."""
+    path = f"/records/{make()['id']}"
+    for suffix, body in (
+        ("", {"assignee_id": 1}),
+        ("/status", {"status": "IN_PROGRESS"}),
+        ("/status", {"status": "RESOLVED"}),
+    ):
+        response = client.patch(path + suffix, json=body)
+        assert response.status_code == 200, response.text
+    record = client.get(path).json()
+    assert record["status"] == "RESOLVED"
+    comment = add_comment(client, record["id"])
+
+    response = client.post(
+        f"{path}/comments", json={"author_id": UNKNOWN_USER_ID, "text": "Текст"}
+    )
+
+    assert_safe_422(response, "author_id", db_path)
+    assert_stored(client, record, [comment])
+```
+
+## Випадки
+
+| # | Критерій | Запит | Відповідь | Після повторного GET |
+|---|---|---|---|---|
+| 1 | AC-01-04 | створення `O'Brien` | 201 | назва дослівно `O'Brien` |
+| 2 | AC-07-01 | перезапуск із тим самим файлом БД | – | запис і коментар ті самі, у довіднику два працівники |
+| 3 | AC-07-02 | POST `/records`, `priority=HIGH` | 422, `priority` | новий запис не з’явився |
+| 4 | AC-07-02 | PATCH запису: коротка назва й коректний опис | 422, `title` | назва й опис початкові |
+| 5 | AC-07-02 | PATCH статусу `DONE` | 422, `status` | статус `NEW` |
+| 6 | AC-07-03 | коментар без `text` до запису 999 | 422, `text` | наявні дані ті самі, запису 999 немає |
+| 7 | AC-07-03 | невідомий автор, запис 999 | 404 | наявні дані ті самі, запису 999 немає |
+| 8 | AC-07-03, AC-07-02 | невідомий автор, запис `RESOLVED` | 422, `author_id` | статус `RESOLVED`, один початковий коментар |
+
+Маршрут коментарів для AC-07-02 покривають випадки 6 і 8: вони теж перевіряють форму помилки, витоки й незмінність даних.
+
+## Розбіжності та припущення
+
+- **Розбіжностей із сервісом не підтверджено**, бо тести не виконувалися. Якщо тест впаде на перевірці відповіді або даних, не підганяйте очікування: спершу звірте сервіс із §8 і контрактом.
+- **Випадок 8 не доводить порядку кроків 3 і 4.** За контрактом маршрут коментарів не має 409, тож тест підтверджує лише код 422 для `RESOLVED`.
+- **Підготовка випадку 8 містить припущення**, бо §6 і §7 не надано:
+  - перехід іде шляхом `NEW → IN_PROGRESS → RESOLVED`;
+  - працівника можна призначити в `NEW`;
+  - `RESOLVED` можна коментувати (це випливає з відсутності 409).
+
+  Якщо впаде сама підготовка, звірте її з §6 і §7.
+- **Перезапуск імітовано** новим екземпляром застосунку в тому самому процесі, як у наявному тесті. Зупинку процесу ОС це не перевіряє.
+- **Пошук витоків** спирається на типові ознаки traceback, SQL і шляхів, тому не гарантує виявлення будь-якого витоку.
+
+Запуск: `pytest tests/test_lr3_ai.py -v`, потім увесь набір: `pytest`.

@@ -1,0 +1,32 @@
+FR,US,AC,Slice,Component_API,Future_test
+FR-01,US-01,AC-01-01,A,POST /records,test_create_defaults
+FR-01,US-01,AC-01-02,A,POST /records,test_title_boundaries
+FR-01,US-01,AC-01-03,A,POST /records,test_create_rejects_extra_fields
+FR-01,US-01,AC-01-04,A,POST /records; database,test_title_with_apostrophe
+FR-01,US-01,AC-01-05,A,POST /records,test_description_and_priority
+FR-02,US-02,AC-02-01,A,GET /records; GET /records/{id},test_list_and_detail
+FR-02,US-02,AC-02-02,D,GET /records,test_filters
+FR-02,US-02,AC-02-03,D,GET /records,test_filter_no_matches
+FR-02,US-02,AC-02-04,D,GET /records,test_filter_unknown_value
+FR-02,US-02,AC-02-05,A,GET /records/{id},test_missing_record
+FR-03,US-03,AC-03-01,B,PATCH /records/{id},test_patch_changes_only_sent_fields
+FR-03,US-03,AC-03-02,B,PATCH /records/{id},test_patch_invalid_body
+FR-03,US-03,AC-03-03,B,PATCH /records/{id},test_patch_is_atomic
+FR-03,US-03,AC-03-04,B,PATCH /records/{id},test_patch_resolved_conflict
+FR-03,US-03,AC-03-05,B,PATCH /records/{id},test_patch_missing_record
+FR-04,US-04,AC-04-01,B,PATCH /records/{id}/status,test_status_allowed
+FR-04,US-04,AC-04-02,B,PATCH /records/{id}/status,test_status_repeat
+FR-04,US-04,AC-04-03,B,PATCH /records/{id}/status,test_status_forbidden
+FR-04,US-04,AC-04-04,B,PATCH /records/{id}/status,test_status_invalid
+FR-04,US-04,AC-04-05,B,PATCH /records/{id}/status,test_status_missing_record
+FR-05,US-05,AC-05-01,B,PATCH /records/{id},test_assign_known
+FR-05,US-05,AC-05-02,B,PATCH /records/{id},test_unassign
+FR-05,US-05,AC-05-03,B,PATCH /records/{id},test_assign_invalid
+FR-05,US-05,AC-05-04,A,GET /users,test_users
+FR-06,US-06,AC-06-01,C,POST /records/{id}/comments; GET /records/{id}/comments,test_comment_created
+FR-06,US-06,AC-06-02,C,POST /records/{id}/comments,test_comment_invalid
+FR-06,US-06,AC-06-03,C,POST /records/{id}/comments; GET /records/{id}/comments,test_comment_missing_record
+FR-06,US-06,AC-06-04,C,GET /records/{id}/comments,test_comment_order
+FR-07,US-07,AC-07-01,A,database,test_data_survives_restart
+FR-07,US-07,AC-07-02,A,routes; schemas,test_error_shape
+FR-07,US-07,AC-07-03,B,routes; services,test_error_precedence

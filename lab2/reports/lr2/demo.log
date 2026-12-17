@@ -1,0 +1,28 @@
+Python 3.13.0
+# сервер відповів за 0.54 с
+POST /records {"title": "Рекс кульгає", "description": "Вольєр 4", "priority": "high"}
+  201 {"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "NEW", "priority": "high", "assignee_id": null, "created_at": "2026-12-17T19:08:19.341674Z"}
+POST /records {"title": "Фото для сайту", "priority": "low"}
+  201 {"id": 2, "title": "Фото для сайту", "description": "", "status": "NEW", "priority": "low", "assignee_id": null, "created_at": "2026-12-17T19:08:19.344172Z"}
+PATCH /records/1 {"assignee_id": 1}
+  200 {"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "NEW", "priority": "high", "assignee_id": 1, "created_at": "2026-12-17T19:08:19.341674Z"}
+POST /records/1/comments {"author_id": 1, "text": "Оглянули лапу"}
+  201 {"id": 1, "record_id": 1, "author_id": 1, "text": "Оглянули лапу", "created_at": "2026-12-17T19:08:19.347343Z"}
+PATCH /records/1/status {"status": "RESOLVED"}
+  200 {"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "RESOLVED", "priority": "high", "assignee_id": 1, "created_at": "2026-12-17T19:08:19.341674Z"}
+PATCH /records/1/status {"status": "NEW"}
+  409 {"detail": "Transition RESOLVED -> NEW is not allowed"}
+GET /records?status=RESOLVED&priority=high
+  200 [{"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "RESOLVED", "priority": "high", "assignee_id": 1, "created_at": "2026-12-17T19:08:19.341674Z"}]
+GET /records/1
+  200 {"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "RESOLVED", "priority": "high", "assignee_id": 1, "created_at": "2026-12-17T19:08:19.341674Z"}
+GET /records/1/comments
+  200 [{"id": 1, "record_id": 1, "author_id": 1, "text": "Оглянули лапу", "created_at": "2026-12-17T19:08:19.347343Z"}]
+# перезапуск
+# сервер відповів за 0.23 с
+GET /records/1
+  200 {"id": 1, "title": "Рекс кульгає", "description": "Вольєр 4", "status": "RESOLVED", "priority": "high", "assignee_id": 1, "created_at": "2026-12-17T19:08:19.341674Z"}
+GET /records/1/comments
+  200 [{"id": 1, "record_id": 1, "author_id": 1, "text": "Оглянули лапу", "created_at": "2026-12-17T19:08:19.347343Z"}]
+# дані після перезапуску збігаються
+# сервер відповів за 0.28 с
