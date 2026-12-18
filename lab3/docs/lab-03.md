@@ -2,7 +2,7 @@
 
 **Тема:** тестування, діагностика та виправлення дефектів. **Проєкт:** Shelter Care Log. **Група:** ПЗПІ-23-8. **Бригада:** Потурайко Назар, Невмовенко Всеволод. **Дата:** 17.12.2026.
 
-> Тести, прогони й текст підготував Claude Code. Позначка **❗ЗАПОВНИТИ** — робота людей. Усі числа взято з [summary.json](../reports/lr3/summary.json) і [matrix.csv](../reports/lr3/matrix.csv); їх відтворює `python experiments/run_lr3.py`.
+> Тести, прогони й текст підготував Claude Code. Роботу учасників описано з їхніх слів і позначено окремо. Усі числа взято з [summary.json](../reports/lr3/summary.json) і [matrix.csv](../reports/lr3/matrix.csv); їх відтворює `python experiments/run_lr3.py`.
 
 ## 1. Версії та умови
 
