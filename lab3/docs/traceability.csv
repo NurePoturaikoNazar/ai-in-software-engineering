@@ -5,14 +5,14 @@ FR-01,US-01,AC-01-03,A,POST /records,tests/test_records.py::test_create_rejects_
 FR-01,US-01,AC-01-04,A,POST /records; database,tests/test_lr3_ai.py::test_title_with_apostrophe_is_verbatim; tests/test_lr3_extra.py::test_sql_metacharacters_are_data
 FR-01,US-01,AC-01-05,A,POST /records,tests/test_records.py::test_description_and_priority
 FR-02,US-02,AC-02-01,A,GET /records; GET /records/{id},tests/test_records.py::test_list_and_detail
-FR-02,US-02,AC-02-02,D,GET /records,tests/test_filters.py::test_filters
+FR-02,US-02,AC-02-02,D,GET /records,tests/test_filters.py::test_filters; tests/test_lr3_nevmovenko.py::test_closed_record_excluded_from_new_filter
 FR-02,US-02,AC-02-03,D,GET /records,tests/test_filters.py::test_filter_no_matches
 FR-02,US-02,AC-02-04,D,GET /records,tests/test_filters.py::test_filter_unknown_value
 FR-02,US-02,AC-02-05,A,GET /records/{id},tests/test_records.py::test_missing_record
 FR-03,US-03,AC-03-01,B,PATCH /records/{id},tests/test_changes.py::test_patch_changes_only_sent_fields
 FR-03,US-03,AC-03-02,B,PATCH /records/{id},tests/test_changes.py::test_patch_invalid_body
 FR-03,US-03,AC-03-03,B,PATCH /records/{id},tests/test_changes.py::test_patch_is_atomic; tests/test_lr3_extra.py::test_parallel_edits_do_not_lose_fields
-FR-03,US-03,AC-03-04,B,PATCH /records/{id},tests/test_changes.py::test_patch_resolved_conflict
+FR-03,US-03,AC-03-04,B,PATCH /records/{id},tests/test_changes.py::test_patch_resolved_conflict; tests/test_lr3_poturaiko.py::test_cannot_unassign_closed_record
 FR-03,US-03,AC-03-05,B,PATCH /records/{id},tests/test_changes.py::test_patch_missing_record
 FR-04,US-04,AC-04-01,B,PATCH /records/{id}/status,tests/test_changes.py::test_status_allowed
 FR-04,US-04,AC-04-02,B,PATCH /records/{id}/status,tests/test_changes.py::test_status_repeat

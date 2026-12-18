@@ -3,4 +3,4 @@
 
 def matches_status(record: dict, value: str | None) -> bool:
     """None означає «не фільтрувати»; інакше — точна рівність статусу."""
-    raise NotImplementedError
+    return value is None or record["status"] == value
