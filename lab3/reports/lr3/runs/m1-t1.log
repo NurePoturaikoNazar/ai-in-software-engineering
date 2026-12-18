@@ -1,11 +1,11 @@
 ................................F....................................... [ 55%]
 .........................................................                [100%]
-=================================== FAILURES ===================================
-_____________________ test_status_forbidden[RESOLVED-NEW] ______________________
-tests/test_changes.py:140: in test_status_forbidden
+================================== FAILURES ===================================
+_____________________ test_status_forbidden[RESOLVED-NEW] _____________________
+tests\test_changes.py:140: in test_status_forbidden
     assert response.status_code == 409
 E   assert 200 == 409
 E    +  where 200 = <Response [200 OK]>.status_code
-=========================== short test summary info ============================
+=========================== short test summary info ===========================
 FAILED tests/test_changes.py::test_status_forbidden[RESOLVED-NEW] - assert 20...
-1 failed, 128 passed in 2.63s
+1 failed, 128 passed in 15.26s

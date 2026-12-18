@@ -1,28 +1,28 @@
 {
-  "python": "3.13.0",
+  "python": "3.14.5",
   "r0": {
     "T0": {
-      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
-      "tests_sha256": "b4e8bee4fd86d726c8755ad13502f59956c13969ee3de9321a3474916017ff05",
+      "app_sha256": "03d5b30e1b6c1d0ad15ead52974ccf63ab69f797ccc82831f69e08c3dea4fac3",
+      "tests_sha256": "b720d4d9c1e6d800f61175b7d7b07f98871e4107a75df30a76c73af7eada68f3",
       "passed": 111,
-      "lines": "228/228",
+      "lines": "210/210",
       "branches": "14/14",
       "seconds": [
-        1.52,
-        1.55,
-        1.84
+        8.1,
+        8.81,
+        9.18
       ]
     },
     "T1": {
-      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
-      "tests_sha256": "40dce508522655460e1ca5084ff2f4b690adf942c86abbf3bb47699bd02562ab",
+      "app_sha256": "03d5b30e1b6c1d0ad15ead52974ccf63ab69f797ccc82831f69e08c3dea4fac3",
+      "tests_sha256": "adff75d03040979a788caaf9c292c59132ef085ec5b1a7c7466a4a7d25fe92df",
       "passed": 129,
-      "lines": "228/228",
+      "lines": "210/210",
       "branches": "14/14",
       "seconds": [
-        1.77,
-        1.81,
-        1.86
+        8.83,
+        10.34,
+        11.0
       ]
     }
   },
@@ -35,7 +35,7 @@
       "passed": 129,
       "failed": [],
       "repeat_same": true,
-      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "app_sha256": "03d5b30e1b6c1d0ad15ead52974ccf63ab69f797ccc82831f69e08c3dea4fac3",
       "equals_r0": true,
       "control": [
         "M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}",
@@ -48,7 +48,7 @@
       "passed": 129,
       "failed": [],
       "repeat_same": true,
-      "app_sha256": "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5",
+      "app_sha256": "03d5b30e1b6c1d0ad15ead52974ccf63ab69f797ccc82831f69e08c3dea4fac3",
       "equals_r0": true,
       "control": [
         "M1 RESOLVED -> NEW: 409 | GET {'status': 'RESOLVED'}",
@@ -61,7 +61,7 @@
   "bandit": {
     "r0": [],
     "m3": [
-      "B608 app/database.py:76 Possible SQL injection vector through string-based query construction."
+      "B608 app\\database.py:76 Possible SQL injection vector through string-based query construction."
     ],
     "m3-fixed": []
   }

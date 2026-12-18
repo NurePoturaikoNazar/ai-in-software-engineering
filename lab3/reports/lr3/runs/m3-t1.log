@@ -1,358 +1,358 @@
 ........................................................................ [ 55%]
 ..................F......FFF.............................                [100%]
-=================================== FAILURES ===================================
-____________________ test_title_with_apostrophe_is_verbatim ____________________
-tests/test_lr3_ai.py:55: in test_title_with_apostrophe_is_verbatim
+================================== FAILURES ===================================
+___________________ test_title_with_apostrophe_is_verbatim ____________________
+tests\test_lr3_ai.py:55: in test_title_with_apostrophe_is_verbatim
     record = make("O'Brien")
              ^^^^^^^^^^^^^^^
-tests/conftest.py:22: in _make
+tests\conftest.py:22: in _make
     response = client.post("/records", json={"title": title, **fields})
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:1144: in post
     return self.request(
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:518: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:518: in request
     return super().request(
-./.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:825: in request
     return self.send(request, auth=auth, follow_redirects=follow_redirects)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:928: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:928: in send
     raise exc
-./.venv/lib/python3.13/site-packages/httpx/_client.py:922: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:922: in send
     response.read()
-./.venv/lib/python3.13/site-packages/httpx/_models.py:881: in read
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:881: in read
     self._content = b"".join(self.iter_bytes())
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:897: in iter_bytes
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:897: in iter_bytes
     for raw_bytes in self.iter_raw():
                      ^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:951: in iter_raw
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:951: in iter_raw
     for raw_stream_bytes in self.stream:
                             ^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:153: in __iter__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:153: in __iter__
     for chunk in self._stream:
                  ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:384: in iter_body
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:384: in iter_body
     exit_stack.close()
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:627: in close
+C:\Python314\Lib\contextlib.py:627: in close
     self.__exit__(None, None, None)
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:619: in __exit__
+C:\Python314\Lib\contextlib.py:619: in __exit__
     raise exc
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:604: in __exit__
+C:\Python314\Lib\contextlib.py:604: in __exit__
     if cb(*exc_details):
        ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:399: in close_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:399: in close_app
     raise exception
-./.venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\from_thread.py:272: in _call_func
     retval = await retval_or_awaitable
              ^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:366: in run_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:366: in run_app
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/applications.py:1222: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\applications.py:1222: in __call__
     await super().__call__(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/applications.py:96: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\applications.py:96: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
     await self.app(scope, receive, _send)
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/_body_limit.py:80: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/routing.py:683: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\routing.py:683: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:2965: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:2965: in app
     await route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1922: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1922: in handle
     await self.original_router.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:3051: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:3051: in handle
     await included_router._handle_selected(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1951: in _handle_selected
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1951: in _handle_selected
     await original_route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1379: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1379: in handle
     await effective_context.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:179: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:179: in app
     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:165: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:165: in app
     response = await f(request)
                ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:769: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:769: in app
     raw_response = await run_endpoint_function(
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:390: in run_endpoint_function
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
     return await run_in_threadpool(
-./.venv/lib/python3.13/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
     return await anyio.to_thread.run_sync(func)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/to_thread.py:65: in run_sync
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\to_thread.py:65: in run_sync
     return await get_async_backend().run_sync_in_worker_thread(
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
     return await future
            ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1124: in run
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
     result = context.run(func, *args)
              ^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-app/routes.py:35: in create_record
+app\routes.py:35: in create_record
     return service.create(body.title, body.description, body.priority)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/services.py:53: in create
+app\services.py:53: in create
     record_id = db.insert_record(conn, title, description, priority, now())
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/database.py:75: in insert_record
+app\database.py:75: in insert_record
     cursor = conn.execute(
 E   sqlite3.OperationalError: near "Brien": syntax error
-__________________ test_sql_metacharacters_are_data[O'Brien] ___________________
-tests/test_lr3_extra.py:13: in test_sql_metacharacters_are_data
+__________________ test_sql_metacharacters_are_data[O'Brien] __________________
+tests\test_lr3_extra.py:13: in test_sql_metacharacters_are_data
     created = make(text, description=text)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/conftest.py:22: in _make
+tests\conftest.py:22: in _make
     response = client.post("/records", json={"title": title, **fields})
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:1144: in post
     return self.request(
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:518: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:518: in request
     return super().request(
-./.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:825: in request
     return self.send(request, auth=auth, follow_redirects=follow_redirects)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:928: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:928: in send
     raise exc
-./.venv/lib/python3.13/site-packages/httpx/_client.py:922: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:922: in send
     response.read()
-./.venv/lib/python3.13/site-packages/httpx/_models.py:881: in read
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:881: in read
     self._content = b"".join(self.iter_bytes())
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:897: in iter_bytes
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:897: in iter_bytes
     for raw_bytes in self.iter_raw():
                      ^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:951: in iter_raw
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:951: in iter_raw
     for raw_stream_bytes in self.stream:
                             ^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:153: in __iter__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:153: in __iter__
     for chunk in self._stream:
                  ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:384: in iter_body
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:384: in iter_body
     exit_stack.close()
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:627: in close
+C:\Python314\Lib\contextlib.py:627: in close
     self.__exit__(None, None, None)
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:619: in __exit__
+C:\Python314\Lib\contextlib.py:619: in __exit__
     raise exc
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:604: in __exit__
+C:\Python314\Lib\contextlib.py:604: in __exit__
     if cb(*exc_details):
        ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:399: in close_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:399: in close_app
     raise exception
-./.venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\from_thread.py:272: in _call_func
     retval = await retval_or_awaitable
              ^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:366: in run_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:366: in run_app
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/applications.py:1222: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\applications.py:1222: in __call__
     await super().__call__(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/applications.py:96: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\applications.py:96: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
     await self.app(scope, receive, _send)
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/_body_limit.py:80: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/routing.py:683: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\routing.py:683: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:2965: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:2965: in app
     await route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1922: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1922: in handle
     await self.original_router.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:3051: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:3051: in handle
     await included_router._handle_selected(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1951: in _handle_selected
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1951: in _handle_selected
     await original_route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1379: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1379: in handle
     await effective_context.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:179: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:179: in app
     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:165: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:165: in app
     response = await f(request)
                ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:769: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:769: in app
     raw_response = await run_endpoint_function(
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:390: in run_endpoint_function
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
     return await run_in_threadpool(
-./.venv/lib/python3.13/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
     return await anyio.to_thread.run_sync(func)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/to_thread.py:65: in run_sync
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\to_thread.py:65: in run_sync
     return await get_async_backend().run_sync_in_worker_thread(
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
     return await future
            ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1124: in run
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
     result = context.run(func, *args)
              ^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-app/routes.py:35: in create_record
+app\routes.py:35: in create_record
     return service.create(body.title, body.description, body.priority)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/services.py:53: in create
+app\services.py:53: in create
     record_id = db.insert_record(conn, title, description, priority, now())
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/database.py:75: in insert_record
+app\database.py:75: in insert_record
     cursor = conn.execute(
 E   sqlite3.OperationalError: near "Brien": syntax error
-_________ test_sql_metacharacters_are_data[x'); DROP TABLE records;--] _________
-tests/test_lr3_extra.py:13: in test_sql_metacharacters_are_data
+________ test_sql_metacharacters_are_data[x'); DROP TABLE records;--] _________
+tests\test_lr3_extra.py:13: in test_sql_metacharacters_are_data
     created = make(text, description=text)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/conftest.py:22: in _make
+tests\conftest.py:22: in _make
     response = client.post("/records", json={"title": title, **fields})
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:1144: in post
     return self.request(
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:518: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:518: in request
     return super().request(
-./.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:825: in request
     return self.send(request, auth=auth, follow_redirects=follow_redirects)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:928: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:928: in send
     raise exc
-./.venv/lib/python3.13/site-packages/httpx/_client.py:922: in send
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:922: in send
     response.read()
-./.venv/lib/python3.13/site-packages/httpx/_models.py:881: in read
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:881: in read
     self._content = b"".join(self.iter_bytes())
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:897: in iter_bytes
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:897: in iter_bytes
     for raw_bytes in self.iter_raw():
                      ^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_models.py:951: in iter_raw
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_models.py:951: in iter_raw
     for raw_stream_bytes in self.stream:
                             ^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/httpx/_client.py:153: in __iter__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\httpx\_client.py:153: in __iter__
     for chunk in self._stream:
                  ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:384: in iter_body
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:384: in iter_body
     exit_stack.close()
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:627: in close
+C:\Python314\Lib\contextlib.py:627: in close
     self.__exit__(None, None, None)
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:619: in __exit__
+C:\Python314\Lib\contextlib.py:619: in __exit__
     raise exc
-/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:604: in __exit__
+C:\Python314\Lib\contextlib.py:604: in __exit__
     if cb(*exc_details):
        ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:399: in close_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:399: in close_app
     raise exception
-./.venv/lib/python3.13/site-packages/anyio/from_thread.py:272: in _call_func
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\from_thread.py:272: in _call_func
     retval = await retval_or_awaitable
              ^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/starlette/testclient.py:366: in run_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\testclient.py:366: in run_app
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/applications.py:1222: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\applications.py:1222: in __call__
     await super().__call__(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/applications.py:96: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\applications.py:96: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
     await self.app(scope, receive, _send)
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/_body_limit.py:80: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
     await self.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/routing.py:683: in __call__
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\routing.py:683: in __call__
     await self.middleware_stack(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:2965: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:2965: in app
     await route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1922: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1922: in handle
     await self.original_router.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:3051: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:3051: in handle
     await included_router._handle_selected(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1951: in _handle_selected
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1951: in _handle_selected
     await original_route.handle(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:1379: in handle
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:1379: in handle
     await effective_context.app(scope, receive, send)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:179: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:179: in app
     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
     raise exc
-./.venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
     await app(scope, receive, sender)
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:165: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:165: in app
     response = await f(request)
                ^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:769: in app
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:769: in app
     raw_response = await run_endpoint_function(
-./.venv/lib/python3.13/site-packages/fastapi/routing.py:390: in run_endpoint_function
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
     return await run_in_threadpool(
-./.venv/lib/python3.13/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
     return await anyio.to_thread.run_sync(func)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/to_thread.py:65: in run_sync
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\to_thread.py:65: in run_sync
     return await get_async_backend().run_sync_in_worker_thread(
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
     return await future
            ^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1124: in run
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
     result = context.run(func, *args)
              ^^^^^^^^^^^^^^^^^^^^^^^^
-./.venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+..\..\claude\s\199382709526\scratchpad\v\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-app/routes.py:35: in create_record
+app\routes.py:35: in create_record
     return service.create(body.title, body.description, body.priority)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/services.py:53: in create
+app\services.py:53: in create
     record_id = db.insert_record(conn, title, description, priority, now())
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/database.py:75: in insert_record
+app\database.py:75: in insert_record
     cursor = conn.execute(
 E   sqlite3.OperationalError: 1 values for 4 columns
-__________________ test_sql_metacharacters_are_data[a' || 'b] __________________
-tests/test_lr3_extra.py:14: in test_sql_metacharacters_are_data
+_________________ test_sql_metacharacters_are_data[a' || 'b] __________________
+tests\test_lr3_extra.py:14: in test_sql_metacharacters_are_data
     assert (created["title"], created["description"]) == (text, text)
 E   assert ('ab', "a' || 'b") == ("a' || 'b", "a' || 'b")
 E     
 E     At index 0 diff: 'ab' != "a' || 'b"
 E     Use -v to get more diff
-=========================== short test summary info ============================
+=========================== short test summary info ===========================
 FAILED tests/test_lr3_ai.py::test_title_with_apostrophe_is_verbatim - sqlite3...
 FAILED tests/test_lr3_extra.py::test_sql_metacharacters_are_data[O'Brien] - s...
 FAILED tests/test_lr3_extra.py::test_sql_metacharacters_are_data[x'); DROP TABLE records;--]
 FAILED tests/test_lr3_extra.py::test_sql_metacharacters_are_data[a' || 'b] - ...
-4 failed, 125 passed in 2.58s
+4 failed, 125 passed in 15.25s

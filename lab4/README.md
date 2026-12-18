@@ -2,7 +2,7 @@
 
 Звіт — [docs/lab-04.md](docs/lab-04.md). Вимоги — [docs/requirements.md](docs/requirements.md), маршрути — [docs/api-contract.md](docs/api-contract.md).
 
-Потрібен Python 3.13 (перевірено на 3.13.0, macOS). Усі команди виконуються **з цієї теки**.
+Потрібен Python 3.13 або 3.14 (перевірено на 3.13.0, macOS, і 3.14.5, Windows). Усі команди виконуються **з цієї теки**.
 
 ```bash
 python3.13 -m venv .venv

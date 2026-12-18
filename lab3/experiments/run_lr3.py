@@ -9,6 +9,7 @@ T0 — вони ж без test_lr3_*.py.
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "reports/lr3"
 RUNS = OUT / "runs"
 FREEZE = OUT / "t1-freeze.txt"
-R0_SHA256 = "1c630d4aca5433af1578e7d64610f4befa9198bf164d09bc249c810d32ea14a5"
+R0_SHA256 = "03d5b30e1b6c1d0ad15ead52974ccf63ab69f797ccc82831f69e08c3dea4fac3"
 
 
 def sh(cwd, *args):
@@ -36,7 +37,7 @@ def py(cwd, *args):
 def digest(folder):
     """Хеш набору .py-файлів: ім’я та вміст кожного за алфавітом."""
     total = hashlib.sha256()
-    for path in sorted(folder.glob("*.py")):
+    for path in sorted(folder.glob("[!.]*.py")):  # без службових «._*.py» macOS
         total.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
     return total.hexdigest()
 
@@ -44,7 +45,7 @@ def digest(folder):
 def copy(base, name, tests, patches=()):
     """Копія R0 з набором T0 або T1; хеші гарантують, що вихідні файли не змінилися."""
     target = base / name
-    skip = shutil.ignore_patterns("__pycache__")
+    skip = shutil.ignore_patterns("__pycache__", "._*")
     shutil.copytree(ROOT / "app", target / "app", ignore=skip)
     assert digest(target / "app") == R0_SHA256, "app/ відрізняється від R0"
     shutil.copy(ROOT / "pytest.ini", target)
@@ -56,7 +57,8 @@ def copy(base, name, tests, patches=()):
         if tests == "T1" or "test_lr3" not in file:
             (target / file).write_bytes(content)
     for patch in patches:
-        done = sh(target, "git", "apply", str(ROOT / "experiments" / patch))
+        patch_file = str(ROOT / "experiments" / patch)
+        done = sh(target, "git", "-c", "core.autocrlf=false", "apply", patch_file)
         assert done.returncode == 0, done.stderr
     return target
 
@@ -158,4 +160,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if not sys.flags.utf8_mode:  # Windows: інакше кирилиця у звітах спричиняє UnicodeEncodeError
+        os.environ["PYTHONUTF8"] = "1"
+        sys.exit(subprocess.call([sys.executable, __file__]))
     main()

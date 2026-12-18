@@ -1,31 +1,6 @@
 {
-  "errors": [
-    {
-      "filename": "app/.___init__.py",
-      "reason": "syntax error while parsing AST from file"
-    },
-    {
-      "filename": "app/._database.py",
-      "reason": "syntax error while parsing AST from file"
-    },
-    {
-      "filename": "app/._main.py",
-      "reason": "syntax error while parsing AST from file"
-    },
-    {
-      "filename": "app/._routes.py",
-      "reason": "syntax error while parsing AST from file"
-    },
-    {
-      "filename": "app/._schemas.py",
-      "reason": "syntax error while parsing AST from file"
-    },
-    {
-      "filename": "app/._services.py",
-      "reason": "syntax error while parsing AST from file"
-    }
-  ],
-  "generated_at": "2026-12-17T19:14:22Z",
+  "errors": [],
+  "generated_at": "2026-12-18T22:29:52Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -36,41 +11,11 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 293,
+      "loc": 287,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/.___init__.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/._database.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/._main.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/._routes.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/._schemas.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/._services.py": {
-      "loc": 1,
-      "nosec": 0,
-      "skipped_tests": 0
-    },
-    "app/__init__.py": {
+    "app\\__init__.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -83,7 +28,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/database.py": {
+    "app\\database.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -96,7 +41,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/main.py": {
+    "app\\main.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -109,7 +54,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/routes.py": {
+    "app\\routes.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -122,7 +67,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/schemas.py": {
+    "app\\schemas.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -135,7 +80,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "app/services.py": {
+    "app\\services.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,

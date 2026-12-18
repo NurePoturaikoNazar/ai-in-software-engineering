@@ -1,13 +1,13 @@
 ..................F..................................................... [ 55%]
 .........................................................                [100%]
-=================================== FAILURES ===================================
-_____________________________ test_patch_is_atomic _____________________________
-tests/test_changes.py:86: in test_patch_is_atomic
+================================== FAILURES ===================================
+____________________________ test_patch_is_atomic _____________________________
+tests\test_changes.py:86: in test_patch_is_atomic
     assert (after["priority"], after["assignee_id"]) == ("medium", 1)
 E   AssertionError: assert ('high', 1) == ('medium', 1)
 E     
 E     At index 0 diff: 'high' != 'medium'
 E     Use -v to get more diff
-=========================== short test summary info ============================
+=========================== short test summary info ===========================
 FAILED tests/test_changes.py::test_patch_is_atomic - AssertionError: assert (...
-1 failed, 128 passed in 2.61s
+1 failed, 128 passed in 15.30s
